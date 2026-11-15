@@ -60,7 +60,38 @@ const R=[
  ["Opo, ikokonekta ko po kayo. Puwede ko po bang subukang tumulong ng isang minuto muna?","Yes, I’ll connect you. May I try to help for a minute first?"],
  ["Tatawagin ko po ang supervisor at ipapaliwanag ko po ang kaso para hindi na kayo magpapaulit.","I’ll call the supervisor and explain the case so you don’t repeat."],
  ["Karapatan po ninyo iyon. Itatala ko po at aayusin ko ngayon.","That is your right. I’ll note it and arrange it now."],
- ["Gusto ko po kayong ikonekta sa taong mas maraming opsyon. Manatili po kayo sa linya.","I want to connect you to someone with more options. Please stay on the line."]]]
+ ["Gusto ko po kayong ikonekta sa taong mas maraming opsyon. Manatili po kayo sa linya.","I want to connect you to someone with more options. Please stay on the line."]]],
+["Pagtugon kapag nagpasalamat sila","Maikli at mainit.",[
+ ["Walang anuman po. Natutuwa po akong naayos natin.","You’re welcome. I’m glad we fixed it."],
+ ["Ikinagagalak ko po. Iyon po ang trabaho ko.","My pleasure. That’s my job."],
+ ["Masaya po akong makatulong. Salamat po sa pasensya ninyo ngayon.","Happy to help. Thank you for your patience today."],
+ ["Anumang oras po. Tumawag po kayo kung may kailangan.","Anytime. Call if you need anything."]]],
+["Pag-amin na hindi mo pa alam","Katapatan ang nagbibigay ng tiwala.",[
+ ["Wala pa po akong sagot at ayaw ko pong manghula. Aalamin ko po.","I don’t have an answer yet and I don’t want to guess. I’ll find out."],
+ ["Magandang tanong po. Kokonsultahin ko ang team ko at tatawagan ko po kayo bago mag-alas-tres.","Good question. I’ll consult my team and call you before 3."],
+ ["Hindi po ako sigurado, kaya kukumpirmahin ko muna para hindi kayo mabigyan ng maling impormasyon.","I’m not sure, so I’ll confirm first so I don’t give wrong information."],
+ ["Gusto ko pong maging tama. Saglit lang po habang nagve-verify ako.","I want to be accurate. One moment while I verify."]]],
+["Pagbibigay ng masamang balita","Sabihin nang malinaw, tapos ang magagawa.",[
+ ["Sa kasamaang-palad po, hindi matatapos ngayon ang repair. Ito po ang magagawa natin habang hinihintay.","Unfortunately, the repair won’t finish today. Here’s what we can do meanwhile."],
+ ["Dapat po akong maging tapat: tama po ang singil na iyon. Ipapaliwanag ko po kung bakit, at ang mga opsyon ninyo.","I must be honest: that charge is valid. I’ll explain why and your options."],
+ ["Sana po ay mas magandang balita ang dala ko. Naantala ang piyesa kaya sa ika-14 na po ang bagong petsa.","I wish I had better news. The part is delayed so the new date is the 14th."],
+ ["Hindi po ito ang inaasahan ninyong marinig, kaya sasabihin ko po kung ano ang susunod.","This isn’t what you hoped to hear, so I’ll tell you what’s next."]]],
+["Pagbibigay ng oras ng paghihintay","Magbigay ng numero at tuparin ito.",[
+ ["Mga tatlong minuto po ito.","This will take about three minutes."],
+ ["Mga isang minuto po ang restart at mananatili po ako sa linya.","The restart takes about a minute and I’ll stay on the line."],
+ ["Makikita po ninyo ang pagbabago sa loob ng isang oras.","You’ll see the change within an hour."],
+ ["Karaniwan po ay tatlo hanggang limang araw ng trabaho.","Usually three to five business days."]]],
+["Pag-aalok ng callback","Piliin ang oras kasama sila at isulat.",[
+ ["Gusto po ba ninyong tawagan ko kayo ng alas-dos kapag may sagot na ako?","Would you like me to call you at 2 when I have an answer?"],
+ ["Matatawagan ko po kayo sa loob ng isang oras. Aling numero po ang pinakamainam?","I can call you within an hour. Which number is best?"],
+ ["Kung mas madali po, tatawagan ko kayo bukas ng umaga. Anong oras po ang bagay sa inyo?","If easier, I’ll call tomorrow morning. What time suits you?"],
+ ["Tatawag po ako mula sa numerong ito. Kung hindi kayo makasagot, susubukan ko ulit pagkalipas ng dalawampung minuto.","I’ll call from this number. If you miss it, I’ll try again twenty minutes later."]]],
+["Kapag nagbabanta silang magkansela","Manatiling kalmado. Ayusin muna bago mag-alok.",[
+ ["Naiintindihan ko po, at gusto ko pong ayusin ito bago kayo magpasya. Puwede po ba akong humingi ng isang minuto?","I understand, and I want to fix this before you decide. May I take a minute?"],
+ ["Karapatan po ninyo iyon. Titingnan ko muna kung mapapabuti ko ito.","That’s your right. Let me see if I can improve this first."],
+ ["Naririnig ko po kung gaano kayo kainis, at gusto ko pong mabawi ang tiwala ninyo. Ito po ang magagawa ko ngayon.","I hear how upset you are and I want to win back your trust. Here’s what I can do now."],
+ ["Kung gusto pa rin ninyong magkansela pagkatapos nito, ipoproseso ko agad, walang pressure.","If you still want to cancel after this, I’ll process it right away, no pressure."]]]
+
 ];
 const teach=[["Paano gamitin ito (How to use this)","Bawat sitwasyon ay may apat na paraan para sabihin ang iisang bagay. Pumili ng iba sa bawat tawag para hindi kayo parang robot. (Pick a different one each call.) Gamitin ang “po” at “opo” palagi."]];
 R.forEach(r=>teach.push([r[0],r[1]+"\n"+r[2].map((o,i)=>`${i+1}. ${o[0]} (${o[1]})`).join("\n")]));

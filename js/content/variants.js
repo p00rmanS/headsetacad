@@ -173,7 +173,73 @@ const V=[
  ["I want to use your time well. May I ask one question about the printer?","Quiero aprovechar su tiempo. ¿Puedo hacerle una pregunta sobre la impresora?"],
  ["Let me pause you there so I don’t miss anything important.","Permítame pausarle ahí para no perder nada importante."],
  ["That’s helpful background. To fix it today, I need to know one thing.","Ese contexto ayuda. Para arreglarlo hoy, necesito saber una cosa."],
- ["I’m going to note that. Let’s focus on what we can fix right now.","Voy a anotarlo. Enfoquémonos en lo que podemos arreglar ahora."]]]
+ ["I’m going to note that. Let’s focus on what we can fix right now.","Voy a anotarlo. Enfoquémonos en lo que podemos arreglar ahora."]]],
+[1,"Picking up a transferred call","So the customer does not repeat the story.",[
+ ["Hi, this is Alex. I have your notes, so you don’t need to repeat anything.","Hola, habla Alex. Tengo sus notas, así que no necesita repetir nada."],
+ ["Thanks for holding. I just spoke with the last agent, and I know about the double charge.","Gracias por esperar. Acabo de hablar con el agente anterior y sé del cobro doble."],
+ ["I’m picking this up from here. Please correct me if I get anything wrong.","Retomo esto desde aquí. Corríjame si me equivoco en algo."],
+ ["I’ve read the whole history. Let me confirm one detail and we’ll move forward.","Leí todo el historial. Confirmo un detalle y seguimos."]]],
+[1,"Asking for permission to access something","Always ask before touching a device or account.",[
+ ["With your permission, I’d like to look at your router settings from here.","Con su permiso, quisiera revisar los ajustes de su router desde aquí."],
+ ["Is it okay if I connect remotely? You can end it any time.","¿Está bien si me conecto de forma remota? Puede terminarlo cuando quiera."],
+ ["May I make that change on your account now?","¿Puedo hacer ese cambio en su cuenta ahora?"],
+ ["I’d like to restart your line from my side. It takes about a minute. Is that all right?","Quisiera reiniciar su línea desde mi lado. Tarda como un minuto. ¿Está bien?"]]],
+[2,"Responding when they thank you","Warm and short, then close or move on.",[
+ ["You’re very welcome. I’m glad we got it sorted.","De nada. Me alegra que lo resolviéramos."],
+ ["My pleasure. That’s what I’m here for.","Un gusto. Para eso estoy."],
+ ["Happy to help. Thank you for your patience today.","Con gusto. Gracias por su paciencia hoy."],
+ ["Anytime. Call back if you need anything.","Cuando quiera. Llame si necesita algo."]]],
+[2,"When a customer is crying or very upset","Slow down and lower your voice.",[
+ ["Take all the time you need. I’m not going anywhere.","Tómese el tiempo que necesite. No me voy a ninguna parte."],
+ ["I’m so sorry. That sounds incredibly hard. Let’s take it one step at a time.","Lo siento mucho. Suena muy difícil. Vayamos un paso a la vez."],
+ ["Thank you for telling me. I want to help you through this.","Gracias por decírmelo. Quiero ayudarle con esto."],
+ ["Whenever you’re ready, we’ll start with the easiest piece.","Cuando esté listo, empezamos con lo más fácil."]]],
+[2,"Admitting you don’t know yet","Honesty builds trust. Say how you will find out.",[
+ ["I don’t have that answer yet, and I don’t want to guess. Let me find out.","Todavía no tengo esa respuesta y no quiero adivinar. Déjeme averiguarlo."],
+ ["That’s a good question. I’ll check with my team and call you back by 3 p.m.","Buena pregunta. Consultaré con mi equipo y la llamaré antes de las 3 pm."],
+ ["I’m not sure, so let me confirm it rather than give you the wrong information.","No estoy seguro, así que lo confirmo en lugar de darle información equivocada."],
+ ["I want to be accurate with you. One moment while I verify.","Quiero ser exacto con usted. Un momento mientras verifico."]]],
+[3,"Delivering bad news","Say it clearly, then lead with what you can do.",[
+ ["Unfortunately, the repair won’t be done today. Here’s what we can do in the meantime.","Lamentablemente, la reparación no estará hoy. Esto es lo que podemos hacer mientras tanto."],
+ ["I have to be honest: that charge is valid. Let me walk you through why, and then your options.","Debo ser honesto: ese cargo es válido. Le explico por qué y luego sus opciones."],
+ ["I wish I had better news. The part is delayed, so the new date is the 14th.","Ojalá tuviera mejores noticias. La pieza se retrasó, así que la nueva fecha es el 14."],
+ ["This isn’t what you were hoping to hear, so let me tell you what happens next.","No es lo que esperaba oír, así que le digo qué sigue."]]],
+[3,"Giving a wait time","Give a number and keep to it.",[
+ ["This will take about three minutes.","Esto tardará unos tres minutos."],
+ ["The restart takes around a minute, and I’ll stay on the line.","El reinicio tarda como un minuto y me quedo en la línea."],
+ ["You should see the change within the hour.","Verá el cambio en menos de una hora."],
+ ["It usually shows up in three to five business days.","Normalmente aparece en tres a cinco días hábiles."]]],
+[3,"Offering a callback","Choose the time with them and write it down.",[
+ ["Would you like me to call you back at 2 p.m. once I have an answer?","¿Quiere que la llame a las 2 pm cuando tenga una respuesta?"],
+ ["I can call you back within the hour. What number is best?","Puedo llamarla en menos de una hora. ¿Cuál número es mejor?"],
+ ["If it’s easier, I’ll call you tomorrow morning. Which time suits you?","Si es más fácil, la llamo mañana por la mañana. ¿Qué hora le conviene?"],
+ ["I’ll call from this number. If you miss me, I’ll try again twenty minutes later.","Llamaré desde este número. Si no contesta, intentaré veinte minutos después."]]],
+[3,"Moving to the next step","Signal the change so they do not get lost.",[
+ ["That’s done. Now for the second part.","Eso está listo. Ahora la segunda parte."],
+ ["Great, that’s fixed. Let’s move on to your bill.","Muy bien, eso está arreglado. Pasemos a su factura."],
+ ["Now that we have that, the next thing is to test it together.","Ahora que lo tenemos, lo siguiente es probarlo juntos."],
+ ["Good. One more small step and we’re finished.","Bien. Un pequeño paso más y terminamos."]]],
+[4,"Setting expectations on timing","Never promise a time you cannot keep.",[
+ ["I’ll update you by 4 p.m., even if nothing has changed.","La actualizaré antes de las 4 pm, aunque nada haya cambiado."],
+ ["The technician will arrive between 1 and 3 p.m. and will call first.","El técnico llegará entre la 1 y las 3 pm y llamará antes."],
+ ["You should hear from us within two business days.","Debería recibir noticias nuestras en dos días hábiles."],
+ ["I can’t give an exact time yet, but I’ll call you when I know.","Todavía no puedo dar una hora exacta, pero la llamaré cuando la sepa."]]],
+[4,"When a customer threatens to cancel","Stay calm. Fix first, offer second.",[
+ ["I understand, and I want to fix this before you decide. May I take a minute?","Entiendo, y quiero arreglar esto antes de que decida. ¿Puedo tomar un minuto?"],
+ ["That’s your right. Let me see if I can make this better first.","Está en su derecho. Déjeme ver si puedo mejorarlo primero."],
+ ["I hear how upset you are, and I’d like to earn back your trust. Here’s what I can do now.","Escucho lo molesto que está y quisiera recuperar su confianza. Esto es lo que puedo hacer ahora."],
+ ["If you still want to cancel after this, I’ll process it right away, no pressure.","Si después de esto todavía quiere cancelar, lo hago de inmediato, sin presión."]]],
+[4,"Ending a very long call politely","Respect their time and promise a follow-up.",[
+ ["I want to respect your time, so let me summarize and wrap up.","Quiero respetar su tiempo, así que resumo y cerramos."],
+ ["We’ve covered a lot today. I’ll email the details so you have them.","Vimos mucho hoy. Le enviaré los detalles por correo."],
+ ["Let’s pause here. I’ll note everything and we can continue another time.","Hagamos una pausa aquí. Anoto todo y continuamos otro día."],
+ ["I’m glad we got through it. I’ll follow up tomorrow so nothing is missed.","Me alegra que lo logramos. Le daré seguimiento mañana para que no falte nada."]]],
+[4,"Confirming the problem is resolved","Ask the customer, don’t assume.",[
+ ["Is everything working the way you expected now?","¿Todo funciona como esperaba ahora?"],
+ ["Before we finish, can you confirm it’s fixed on your side?","Antes de terminar, ¿puede confirmar que quedó arreglado de su lado?"],
+ ["Does that solve it for you?","¿Eso lo resuelve para usted?"],
+ ["Let’s do one last test together so we’re sure.","Hagamos una última prueba juntos para estar seguros."]]]
+
 ];
 window.VARIANTS=V;
 

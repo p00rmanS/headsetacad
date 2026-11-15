@@ -219,6 +219,8 @@
     const A=(t,note)=>["a",t,note], C=(t,note)=>["c",t,note];
     const m=(window.ARC_MID||{})[l.id]||[];
     const did=m[0]||g.did, good=m[1]||g.good, fine=m[2]||g.fine;
+    const m2=(window.ARC_MID2||{})[l.id]||[];
+    const chk=(k)=>m2[0]||pk(x.check,k), qq=m2[1]||x.q, prv=(k)=>m2[2]||pk(x.prevent,k);
     const ver=pk(x.verify,1);
     const fx=fix.replace(/^(Thanks|Thank you|Gracias|Salamat po)[.,]\s*/,"");
     const open=[
@@ -236,9 +238,9 @@
       C(x.wait),
       A(pk(x.back,1)+" "+fx,"Thank them for waiting, fix it, and say out loud what you changed so they trust it."),
       C(good),
-      A(pk(x.check,2),"Check understanding about your explanation, not about the customer. “Do you understand?” sounds like a quiz."),
-      C(x.q),
-      A(pk(x.prevent,1),"Answer the “will it happen again?” question with what you did, not a guarantee you cannot keep.")
+      A(chk(2),"Check understanding about your explanation, not about the customer. “Do you understand?” sounds like a quiz."),
+      C(qq),
+      A(prv(1),"Answer the “will it happen again?” question with what you did, not a guarantee you cannot keep.")
     ];
     const end=[
       A(pk(x.more,1)(rec),"End: recap what was done and what happens next, then ask if there is anything else."),
@@ -257,9 +259,9 @@
       C(did),
       A(pk(x.back,1)+" "+fx,"Step 5: solve it visibly, in small steps."),
       C(g.better,"This is the turn. The customer softens when they feel heard and see movement."),
-      A(pk(x.check,0),"Even on an irate call, check that they are with you. It shows respect and catches confusion early."),
-      C(x.q),
-      A(pk(x.prevent,0)+" "+pk(x.final,1)(rec),"Promise only what you can keep, then recap, apologize once more, and protect them from repeating themselves.")
+      A(chk(0),"Even on an irate call, check that they are with you. It shows respect and catches confusion early."),
+      C(qq),
+      A(prv(0)+" "+pk(x.final,1)(rec),"Promise only what you can keep, then recap, apologize once more, and protect them from repeating themselves.")
     ];
     return {open,mid,end,irate,tip};
   }
