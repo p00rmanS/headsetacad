@@ -63,9 +63,9 @@
         (n)=>`Thank you, ${n}. I understand, and I’ll take care of it. First a quick security check, then I’ll tell you exactly what I’m doing as I go.`
       ],
       verify:[
-        [`Could you confirm your full name and the address on the account?`,`Sure, it’s on the account as I gave it.`],
-        [`May I have your full name and the last four digits of the phone number on file?`,`Sure. The last four are 4410.`],
-        [`Let’s start with your name as it appears on the account, and the service address.`,`Okay, same as always.`]
+        [`Could you confirm your full name and the address on the account?`,`Sam Rivera, and the address is 14 Pine Street.`],
+        [`May I have your full name and the last four digits of the phone number on file?`,`Sam Rivera, and the last four are 4410.`],
+        [`Let’s start with your name as it appears on the account, and the service address.`,`Sam Rivera, 14 Pine Street.`]
       ],
       ok:`Thank you, you’re verified. Let me take a look.`,
       hold:[
@@ -88,6 +88,7 @@
         (rec)=>`${rec} Does that cover everything for you, or is there something else?`
       ],
       survey:`You may get a short survey after this call. Any feedback helps us, and I appreciate it.`,
+      thanks:`Okay, thank you.`,
       sure:`Sure, I will.`,
       bye:[
         (b,n)=>`I’ve put all of this in your notes so you won’t have to repeat it, and you can call back anytime. Thanks for calling${b?" "+b:""}, ${n}. Have a great day.`,
@@ -113,9 +114,9 @@
         (n)=>`Con mucho gusto, señora ${n}. Primero una revisión rápida de seguridad y después le iré diciendo exactamente lo que hago.`
       ],
       verify:[
-        [`¿Me confirma su nombre completo y la dirección de la cuenta?`,`Sí, son los mismos datos de siempre.`],
-        [`¿Me da su nombre completo y los últimos cuatro dígitos del teléfono registrado?`,`Sí, los últimos cuatro son 4410.`],
-        [`Empecemos con su nombre como aparece en la cuenta y la dirección del servicio.`,`Está bien, como siempre.`]
+        [`¿Me confirma su nombre completo y la dirección de la cuenta?`,`Marta López Ruiz, calle Roble 12.`],
+        [`¿Me da su nombre completo y los últimos cuatro dígitos del teléfono registrado?`,`Marta López, y los últimos cuatro son 4410.`],
+        [`Empecemos con su nombre como aparece en la cuenta y la dirección del servicio.`,`Marta López, calle Roble número 12.`]
       ],
       ok:`Gracias, ya está verificada. Déjeme revisar.`,
       hold:[
@@ -138,6 +139,7 @@
         (rec)=>`${rec} ¿Eso cubre todo o hay algo más?`
       ],
       survey:`Puede que reciba una encuesta corta después de la llamada. Cualquier comentario nos ayuda y se lo agradezco.`,
+      thanks:`Está bien, gracias.`,
       sure:`Claro que sí.`,
       bye:[
         (b,n)=>`Dejé todo anotado en su cuenta para que no tenga que repetirlo, y puede llamarnos cuando quiera. Gracias por llamar${b?" a "+b:""}, señora ${n}. Que tenga un excelente día.`,
@@ -163,9 +165,9 @@
         (n)=>`Opo, Ma’am ${n}, ako na po ang bahala. Una po ang mabilis na security check, tapos sasabihin ko po sa inyo ang bawat gagawin ko.`
       ],
       verify:[
-        [`Maaari po bang makuha ang buong pangalan ninyo at ang address sa account?`,`Opo, iyon pa rin po ang nasa account.`],
-        [`Puwede po bang makuha ang buong pangalan at ang huling apat na numero ng nakarehistrong telepono?`,`Opo, ang huling apat po ay 4410.`],
-        [`Magsimula po tayo sa pangalan ninyo ayon sa account at sa address ng serbisyo.`,`Sige po, kagaya ng dati.`]
+        [`Maaari po bang makuha ang buong pangalan ninyo at ang address sa account?`,`Maria Santos po, at ang address ay 14 Pine Street.`],
+        [`Puwede po bang makuha ang buong pangalan at ang huling apat na numero ng nakarehistrong telepono?`,`Maria Santos po, at ang huling apat ay 4410.`],
+        [`Magsimula po tayo sa pangalan ninyo ayon sa account at sa address ng serbisyo.`,`Maria Santos po, 14 Pine Street.`]
       ],
       ok:`Salamat po, na-verify na kayo. Titingnan ko na po.`,
       hold:[
@@ -188,6 +190,7 @@
         (rec)=>`${rec} Sapat na po ba iyon, o may iba pa po?`
       ],
       survey:`Maaaring makatanggap po kayo ng maikling survey pagkatapos ng tawag. Malaking tulong po ang feedback ninyo.`,
+      thanks:`Sige po, salamat po.`,
       sure:`Opo, sige po.`,
       bye:[
         (b,n)=>`Naitala ko na po ang lahat sa account ninyo para hindi na kayo magpapaulit, at puwede po kayong tumawag anumang oras. Salamat po sa pagtawag${b?" sa "+b:""}, Ma’am ${n}. Magandang araw po!`,
@@ -222,17 +225,16 @@
     const m2=(window.ARC_MID2||{})[l.id]||[];
     const chk=(k)=>m2[0]||pk(x.check,k), qq=m2[1]||x.q, prv=(k)=>m2[2]||pk(x.prevent,k);
     const ver=pk(x.verify,1);
-    const fx=fix.replace(/^(Thanks|Thank you|Gracias|Salamat po)[.,]\s*/,"");
+    const fx0=fix.replace(/^(Thanks|Thank you|Gracias|Salamat po)[.,]\s*/,"");
+    const fx=fx0.charAt(0).toUpperCase()+fx0.slice(1);
     const open=[
       A(b?g.greet(b):g.greet0,"Brand, your name, and you ask theirs. Smile as you say it; they can hear it."),
       C(g.hi(n,iss)),
-      A(pk(x.open2)(nn),"Empathy, a reason for verifying and a roadmap in one breath. The customer knows what happens next."),
-      A(ver[0],"Ask for one or two details at a time, not a long list."),
+      A(pk(x.open2)(nn)+" "+ver[0],"Empathy, a reason for verifying, a roadmap, then ask for one or two details at a time, not a long list."),
       C(ver[1]),
-      A(x.ok,"Short and warm, then straight to the problem.")
+      A(x.ok+" "+ask,"Short and warm, then straight to the problem. Middle: one clear step at a time, and say why you are doing it.")
     ];
     const mid=[
-      A(ask,"Middle: one clear step at a time, and say why you are doing it."),
       C(did),
       A(pk(x.hold,2),"Narrate or ask before any silence. Silence on a phone feels like being hung up on."),
       C(x.wait),
@@ -240,7 +242,8 @@
       C(good),
       A(chk(2),"Check understanding about your explanation, not about the customer. “Do you understand?” sounds like a quiz."),
       C(qq),
-      A(prv(1),"Answer the “will it happen again?” question with what you did, not a guarantee you cannot keep.")
+      A(prv(1),"Answer the “will it happen again?” question with what you did, not a guarantee you cannot keep."),
+      C(x.thanks)
     ];
     const end=[
       A(pk(x.more,1)(rec),"End: recap what was done and what happens next, then ask if there is anything else."),
@@ -255,7 +258,7 @@
       C(fine),
       A(pk(x.plan,2),"Step 4: a plan plus a small yes. Predictability and a choice hand control back."),
       C(g.go),
-      A(ask),
+      A(ask,"Ask one clear question at a time."),
       C(did),
       A(pk(x.back,1)+" "+fx,"Step 5: solve it visibly, in small steps."),
       C(g.better,"This is the turn. The customer softens when they feel heard and see movement."),

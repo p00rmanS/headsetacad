@@ -153,7 +153,7 @@ tl4:["Salamat po. Naririnig ko na po kayo nang mas malinaw.","Nakita ko na po an
 tl5:["Bumabagal po ito mula alas-otso ng gabi, sa lahat ng device.","Nilipat ko po ang router at gumamit ng 5 GHz. Mabilis na po ngayon.","Sige po, pero nagbabayad po ako para sa mabilis na internet."],
 tl6:["Pula po ang ilaw ng internet sa modem, at bukas ang router.","Ayan po, bumalik na ang mga ilaw at nakakonekta na po.","Sige po, pero may meeting po ako sa loob ng isang oras."],
 tl7:["Noong nakaraang buwan ay limampung dolyar po, ngayon po ay walumpu.","Naintindihan ko po, tapos na ang promo. Mas gusto ko po ang mas murang plano.","Sige po, pero walang nagsabi sa akin na tataas ang presyo."],
-tl8:["Sinabi po sa unang tawag na aayusin, at sa pangalawa na tapos na raw.","Salamat po sa pananatili sa linya. Gumagana na po.","Sige po, pero pang-apat na tawag ko na po ito."],
+tl8:["Sinabi po sa unang tawag na aayusin, at sa pangalawa na tapos na raw.","Salamat po. Gumagana na po.","Sige po, pero pang-apat na tawag ko na po ito."],
 tl9:["Ang order number po ay 48213 at ang address po ay ang bahay namin. Regalo po ito para sa anak ko.","Kapalit po o refund, salamat po. Mas gusto ko po ang kapalit.","Sige po, pero regalo po iyon sa kaarawan at lumipas na ang petsa."],
 tl10:["Una po ang internet, dahil nagtatrabaho po ako mula sa bahay.","Gumagana na po ang internet. Susunod po ay ang bill.","Sige po, pero dalawang problema po ito at pagod na po ako."],
 r1:["Yes, my name is Tom Reyes and the address is 14 Pine Street.","Okay, it works now. And I don’t have to repeat everything. Thanks.","Fine, but I want to talk to someone who actually knows my history."],

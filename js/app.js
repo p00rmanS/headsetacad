@@ -657,6 +657,28 @@ const LESSONS = [
 ];
 if(window.EXTRA_LESSONS) LESSONS.push(...window.EXTRA_LESSONS);
 
+/* Give the four early Spanish lessons a steps checklist like the rest. */
+(function(){
+  const S={
+   e1:{h:"Los pasos de la llamada (Call steps)",items:[["1. Saludar","Marca, su nombre y “¿En qué le puedo ayudar?”"],["2. Verificar","Con una razón: “Para proteger su cuenta…”"],["3. Escuchar","Sin interrumpir; anote los datos"],["4. Resolver","Narre lo que hace, de usted"],["5. Cerrar","Resumen, “¿Algo más?” y despedida con la marca"]]},
+   e2:{h:"Del síntoma a la solución (Symptom to fix)",items:[["1. Preguntar las luces","“¿Qué color tiene la luz de internet?”"],["2. Reiniciar en orden","Primero el módem, luego el router"],["3. Esperar","“Espere treinta segundos”"],["4. Probar","“Abra una página web”"],["5. Anotar","Dejar el ticket y qué hacer si vuelve"]]},
+   e3:{h:"Explicar una factura (Explain a bill)",items:[["1. Verificar","Nombre, dirección, PIN"],["2. Comparar","Factura anterior y actual"],["3. Explicar","Cada cargo en palabras sencillas"],["4. Ofrecer","Dos opciones, sin presión"],["5. Confirmar","Cuándo se refleja el cambio"]]},
+   e4:{h:"Desescalar en español (Calming steps)",items:[["1. Déjelo desahogarse","“Sí, señora. Dígame, aquí estoy.”"],["2. Nombre el sentimiento","Con sus datos, no frases vacías"],["3. Asuma la responsabilidad","Una vez, sin “pero”"],["4. Plan y un pequeño sí","“¿Le parece bien?”"],["5. Resuelva en voz alta","Recapitule y deje todo anotado"]]}
+  };
+  LESSONS.forEach(l=>{ if(S[l.id]&&(!l.steps||!l.steps.items||!l.steps.items.length)) l.steps=S[l.id]; });
+})();
+
+/* Shuffle quiz options (deterministically) so the right answer is not always first or second. */
+(function(){
+  function h(str){let x=2166136261;for(let i=0;i<str.length;i++){x^=str.charCodeAt(i);x=Math.imul(x,16777619)>>>0;}return x>>>0;}
+  LESSONS.forEach(l=>(l.quiz||[]).forEach((q,qi)=>{
+    const opts=q[1].map((t,i)=>({t,ok:i===q[2]}));
+    let seed=h(l.id+":"+qi);
+    for(let i=opts.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[opts[i],opts[j]]=[opts[j],opts[i]];}
+    q[1]=opts.map(o=>o.t); q[2]=opts.findIndex(o=>o.ok);
+  }));
+})();
+
 /* Visual aids: decision trees ("decide") and indicator legends ("legend") */
 const VISUALS = {
  a2:{decide:{h:"Decision tree: no internet",nodes:[
@@ -858,6 +880,7 @@ const PASS = 85;
 const KEY = "headset-academy-v1";
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
 let P = Object.assign({done:{},quiz:{},sims:[],voice:false,cards:{},seen:{},reads:{}}, load());
+try{ if(!localStorage.getItem("headset-quizshuf-v1")){ P.quiz={}; localStorage.setItem("headset-quizshuf-v1","1"); } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
 const V = ()=>!!(CAP.tts && P.voice);
 const D = ()=>!!(CAP.dict && P.voice);
