@@ -939,7 +939,7 @@ function refreshListen(){}
 /* ============================== VIEWS ============================== */
 function nav(active){
   const due=dueCards().length;
-  const items=[["home","Home"],["plan","Plan"],...TRACKS.map(t=>["track-"+t.id,t.name.replace("Tech Support ","TSR ")]),["review","Review"+(due?" ("+due+")":"")],["qa","QA Scorecard"],["talks","Talk-throughs"],["drill","Drill"],["exam","Exam"],["readiness","Readiness"],["settings","Settings"]];
+  const items=[["home","Home"],["plan","Plan"],...TRACKS.map(t=>["track-"+t.id,t.name.replace("Tech Support ","TSR ")]),["review","Review"+(due?" ("+due+")":"")],["qa","QA Scorecard"],["talks","Talk-throughs"],["phrases","Phrases"],["drill","Drill"],["exam","Exam"],["readiness","Readiness"],["settings","Settings"]];
   $("#nav").innerHTML = items.map(([h,n])=>`<a href="#${h}" class="${active===h?"on":""}">${esc(n)}</a>`).join("")
     + (CAP.tts||CAP.dict?`<button class="vtoggle" id="vt" aria-pressed="${P.voice}" title="Read-aloud and speaking practice">Voice ${P.voice?"on":"off"}</button>`:"");
   const vt=$("#vt"); if(vt) vt.onclick=()=>{ P.voice=!P.voice; save(); stopSpeak(); route(); };
@@ -1319,6 +1319,7 @@ function route(){
   else if(h==="plan") app.innerHTML=viewPlan();
   else if(h==="talks") app.innerHTML=viewTalks();
   else if(h.startsWith("talk-")){ app.innerHTML=viewTalk(h.slice(5)); bindTalk(h.slice(5)); }
+  else if(h==="phrases"){ nav("phrases"); app.innerHTML=viewPhrases(); bindPhrases(); }
   else if(h==="drill"){ app.innerHTML=viewDrill(); bindDrill(); }
   else if(h==="exam"){ app.innerHTML=viewExam(); bindExam(); }
   else if(h==="readiness"){ app.innerHTML=viewReadiness(); bindReadiness(); }
