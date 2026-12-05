@@ -939,7 +939,7 @@ function refreshListen(){}
 /* ============================== VIEWS ============================== */
 function nav(active){
   const due=dueCards().length;
-  const items=[["home","Home"],["plan","Plan"],...TRACKS.map(t=>["track-"+t.id,t.name.replace("Tech Support ","TSR ")]),["review","Review"+(due?" ("+due+")":"")],["qa","QA Scorecard"],["talks","Talk-throughs"],["phrases","Phrases"],["drill","Drill"],["exam","Exam"],["readiness","Readiness"],["settings","Settings"]];
+  const items=[["home","Home"],["plan","Plan"],...TRACKS.map(t=>["track-"+t.id,t.name.replace("Tech Support ","TSR ")]),["review","Review"+(due?" ("+due+")":"")],["qa","QA Scorecard"],["talks","Talk-throughs"],["phrases","Phrases"],["practice","Your turn"],["drill","Drill"],["exam","Exam"],["readiness","Readiness"],["settings","Settings"]];
   $("#nav").innerHTML = items.map(([h,n])=>`<a href="#${h}" class="${active===h?"on":""}">${esc(n)}</a>`).join("")
     + (CAP.tts||CAP.dict?`<button class="vtoggle" id="vt" aria-pressed="${P.voice}" title="Read-aloud and speaking practice">Voice ${P.voice?"on":"off"}</button>`:"");
   const vt=$("#vt"); if(vt) vt.onclick=()=>{ P.voice=!P.voice; save(); stopSpeak(); route(); };
@@ -1025,6 +1025,7 @@ function viewLesson(id){
     ${l.steps.items.length?`<section><h2>${esc(l.steps.h)}</h2><div class="steps">${l.steps.items.map((s,i)=>`<div class="step"><span class="k">${String(i+1).padStart(2,"0")}</span><div><div style="font-weight:600">${esc(s[0])}</div><div class="say">${esc(s[1])}</div></div></div>`).join("")}</div></section>`:""}
     ${l.decide?treeHTML(l.decide):""}
     <section><div class="row" style="justify-content:space-between"><h2>Model call</h2>${V()?`<button class="btn sm" id="playScript">▶ Play call</button>`:""}</div><div class="script">${l.script.map(s=>`<div class="bub ${s[0]}"><small>${s[0]==="a"?"Agent":"Customer"}</small>${esc(s[1])}${s[2]?`<span class="note">${esc(s[2])}</span>`:""}</div>`).join("")}</div></section>
+    ${prHas(l)?`<p><a class="btn" href="#practice-${l.id}-normal">Practice this call (your turn)</a></p>`:""}
     ${window.ARCS?ARCS.html(l,esc):""}
     <section><h2>Check your understanding</h2><div class="quiz">${l.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><b>${qi+1}. ${esc(q[0])}</b>${q[1].map((o,oi)=>`<button class="opt ${qs[qi]!==undefined?(oi===q[2]?"right":(qs[qi]===oi?"wrong":"")):""}" data-o="${oi}">${esc(o)}</button>`).join("")}<div class="why" ${qs[qi]===undefined?"hidden":""}>${esc(q[3])}</div></div>`).join("")}<button class="btn sm" id="retake" style="justify-self:start">Retake quiz</button></div></section>
     <section class="recap"><span class="label">Recap: read this again before your next call</span>
@@ -1320,6 +1321,8 @@ function route(){
   else if(h==="talks") app.innerHTML=viewTalks();
   else if(h.startsWith("talk-")){ app.innerHTML=viewTalk(h.slice(5)); bindTalk(h.slice(5)); }
   else if(h==="phrases"){ nav("phrases"); app.innerHTML=viewPhrases(); bindPhrases(); }
+  else if(h==="practice"){ nav("practice"); app.innerHTML=viewPracticeList(); bindPracticeList(); }
+  else if(h.startsWith("practice-")){ nav("practice"); const [id,mode]=h.slice(9).split("-"); if(prStart(id,mode)){ app.innerHTML=viewPractice(); bindPractice(); } else { app.innerHTML=viewPracticeList(); bindPracticeList(); } }
   else if(h==="drill"){ app.innerHTML=viewDrill(); bindDrill(); }
   else if(h==="exam"){ app.innerHTML=viewExam(); bindExam(); }
   else if(h==="readiness"){ app.innerHTML=viewReadiness(); bindReadiness(); }

@@ -93,6 +93,7 @@ const R=[
  ["Kung gusto pa rin ninyong magkansela pagkatapos nito, ipoproseso ko agad, walang pressure.","If you still want to cancel after this, I’ll process it right away, no pressure."]]]
 
 ];
+window.VARIANTS_TL=R;
 const teach=[["Paano gamitin ito (How to use this)","Bawat sitwasyon ay may apat na paraan para sabihin ang iisang bagay. Pumili ng iba sa bawat tawag para hindi kayo parang robot. (Pick a different one each call.) Gamitin ang “po” at “opo” palagi."]];
 R.forEach(r=>teach.push([r[0],r[1]+"\n"+r[2].map((o,i)=>`${i+1}. ${o[0]} (${o[1]})`).join("\n")]));
 const phrases=[];R.forEach(r=>r[2].slice(0,2).forEach(o=>phrases.push([o[0],o[1]])));

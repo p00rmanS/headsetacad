@@ -272,6 +272,7 @@
     return `<div class="script">${arr.map(s=>`<div class="bub ${s[0]}"><small>${s[0]==="a"?"Agent":"Customer"}</small>${esc(s[1])}${s[2]?`<span class="note">${esc(s[2])}</span>`:""}</div>`).join("")}</div>`;
   }
   window.ARCS={
+    build,
     has:(id)=>ARC_DATA.some(r=>r[0]===id),
     html(l,esc){
       const a=build(l); if(!a) return "";
