@@ -10,6 +10,7 @@ const TRACKS = [
 ];
 
 if(window.EXTRA_TRACKS) TRACKS.push(...window.EXTRA_TRACKS);
+TRACKS.sort((a,b)=>(b.id==="zero")-(a.id==="zero"));
 
 const ACCOUNTS = {
   "Northwave Fiber":"Telecom / ISP",

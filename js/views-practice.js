@@ -21,7 +21,7 @@ function prSplit(t){
   let depth=0;
   for(let i=t.length-1;i>=0;i--){
     if(t[i]===")") depth++;
-    else if(t[i]==="("){ depth--; if(depth===0) return i>4&&t.length-i>14?[t.slice(0,i).trim(),t.slice(i+1,-1)]:[t,""]; }
+    else if(t[i]==="("){ depth--; if(depth===0) return i>1&&t.length-i>5?[t.slice(0,i).trim(),t.slice(i+1,-1)]:[t,""]; }
   }
   return [t,""];
 }

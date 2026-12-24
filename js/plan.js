@@ -1,5 +1,8 @@
 /* 26-week plan. `lessons` lists lesson ids that already exist; weeks without any show "Coming soon". */
 window.WEEKS=[
+ {span:"Start here",phase:"Zero to Hero (bilingual)",title:"Spanish from zero: sounds, greetings, numbers",topics:"How to pronounce, survival phrases, numbers and spelling.",lessons:["z0","z1","z2"]},
+ {span:"Start here",phase:"Zero to Hero (bilingual)",title:"Spanish level up to your first full call",topics:"Verification, simple tech instructions, then one complete call.",lessons:["z3","z4","z5"]},
+ {span:"Start here",phase:"Zero to Hero (bilingual)",title:"Tagalog from zero to first call",topics:"Po and opo, greetings, one complete call.",lessons:["z6","z7"]},
  {w:1,phase:"Phase 1: Foundations",title:"Call flow, tone and empathy",topics:"Open, verify, discover, resolve, close. Voice and tone, questioning, verification, closing.",lessons:["f1","f5","f2","f6","f7","f8"]},
  {w:2,phase:"Phase 1: Foundations",title:"De-escalation, hold, transfer, notes",topics:"Angry callers, call control, objections and supervisors, abusive calls, hold and transfer, ticket notes.",lessons:["f3","f9","f10","f11","f4","f12"]},
  {w:3,phase:"Phase 1: Foundations",title:"KPIs, compliance, tools. Checkpoint",topics:"AHT, FCR, CSAT. PCI, HIPAA, privacy. Fraud red flags, knowledge base, typing drills, staying steady.",lessons:["f13","f14","f15","f16","f17","f18","f19"]},
