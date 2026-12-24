@@ -10,7 +10,8 @@ const TRACKS = [
 ];
 
 if(window.EXTRA_TRACKS) TRACKS.push(...window.EXTRA_TRACKS);
-TRACKS.sort((a,b)=>(b.id==="zero")-(a.id==="zero"));
+const HEAD=["tsr0","zero"];
+TRACKS.sort((a,b)=>HEAD.indexOf(b.id)<0&&HEAD.indexOf(a.id)<0?0:HEAD.indexOf(a.id)<0?1:HEAD.indexOf(b.id)<0?-1:HEAD.indexOf(a.id)-HEAD.indexOf(b.id));
 
 const ACCOUNTS = {
   "Northwave Fiber":"Telecom / ISP",

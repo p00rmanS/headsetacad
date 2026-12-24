@@ -1,5 +1,7 @@
 /* 26-week plan. `lessons` lists lesson ids that already exist; weeks without any show "Coming soon". */
 window.WEEKS=[
+ {span:"Start here",phase:"TSR Basics (English)",title:"Words, call shape and questions",topics:"Modem and router, the five parts of a call, finding the problem.",lessons:["t0","t1","t2"]},
+ {span:"Start here",phase:"TSR Basics (English)",title:"First fix, notes and your first full call",topics:"Safe restart, hold and escalate, one complete call.",lessons:["t3","t4","t5"]},
  {span:"Start here",phase:"Zero to Hero (bilingual)",title:"Spanish from zero: sounds, greetings, numbers",topics:"How to pronounce, survival phrases, numbers and spelling.",lessons:["z0","z1","z2"]},
  {span:"Start here",phase:"Zero to Hero (bilingual)",title:"Spanish level up to your first full call",topics:"Verification, simple tech instructions, then one complete call.",lessons:["z3","z4","z5"]},
  {span:"Start here",phase:"Zero to Hero (bilingual)",title:"Tagalog from zero to first call",topics:"Po and opo, greetings, one complete call.",lessons:["z6","z7"]},
